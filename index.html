@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monitor Rupiah</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="merek"><span class="logo">R</span><b>Monitor Rupiah</b></div>
+  <nav>
+    <small>MENU UTAMA</small>
+    <a href="#ringkasan" class="aktif">Ringkasan kurs</a>
+    <a href="#grafik">Grafik realtime</a>
+    <a href="#pasangan">Pasangan lainnya</a>
+    <a href="#tabel">Data harian</a>
+  </nav>
+</aside>
+
+<main>
+  <header class="atas">
+    <span class="jejak">PASAR / NILAI TUKAR</span>
+    <div class="chip-kanan">
+      <span class="chip" id="tanggal"></span>
+      <span class="chip live"><i></i>Live</span>
+    </div>
+  </header>
+
+  <section id="ringkasan">
+    <h1>Ringkasan Kurs</h1>
+    <p class="sub">Pantau pergerakan Rupiah terhadap mata uang asing.</p>
+    <div class="kartu-baris" id="kartu"></div>
+  </section>
+
+  <div class="dua-kolom">
+    <section class="panel" id="grafik">
+      <div class="panel-kepala">
+        <div>
+          <h2>Pergerakan nilai tukar</h2>
+          <p class="sub">Nilai Rupiah untuk 1 unit mata uang asing</p>
+        </div>
+        <div class="kontrol">
+          <select id="pilih" aria-label="Pilih mata uang"></select>
+          <div class="rentang" id="rentang">
+            <button data-n="7">7 hari</button>
+            <button data-n="30">30 hari</button>
+            <button data-n="0" class="aktif">Semua</button>
+          </div>
+        </div>
+      </div>
+      <div class="nilai-besar"><b id="nilai-besar"></b><span id="delta-besar"></span></div>
+      <div class="grafik-wrap" id="grafik-wrap"></div>
+      <div class="statistik" id="stat"></div>
+    </section>
+
+    <section class="panel" id="pasangan">
+      <div class="panel-kepala">
+        <div>
+          <h2>Pasangan lainnya</h2>
+          <p class="sub">Klik untuk menampilkan di grafik</p>
+        </div>
+        <span class="tag">LIVE</span>
+      </div>
+      <div id="populer"></div>
+    </section>
+  </div>
+
+  <section class="panel" id="tabel">
+    <div class="panel-kepala">
+      <div>
+        <h2>Data harian</h2>
+        <p class="sub">10 hari terakhir, nilai terakhir tiap hari (Rp per 1 unit)</p>
+      </div>
+    </div>
+    <div class="tabel-scroll">
+      <table>
+        <thead><tr><th>Tanggal</th><th>Update</th><th>USD</th><th>EUR</th><th>SGD</th><th>JPY</th><th>KRW</th><th>KWD</th><th>CNY</th></tr></thead>
+        <tbody id="tabel-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>Mini Project Workshop Sistem Operasi dan Jaringan · Sumber data: open.er-api.com</footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
